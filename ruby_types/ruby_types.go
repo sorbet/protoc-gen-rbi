@@ -46,7 +46,7 @@ func escapeRubyComment(comment string) string {
 	return strings.ReplaceAll(comment, "\n", "\n#")
 }
 
-func RubyFieldTypeComment(field pgs.Field) string {
+func RubyFieldDocComment(field pgs.Field) string {
 	sourceCodeInfo := field.SourceCodeInfo()
 	if sourceCodeInfo == nil {
 		// Can happen when the Field is a binary representation of the proto source file,
