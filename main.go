@@ -74,7 +74,9 @@ func (m *rbiModule) InitContext(c pgs.BuildContext) {
 		"rubyPackage":               ruby_types.RubyPackage,
 		"rubyMessageType":           ruby_types.RubyMessageType,
 		"rubyMessageTypeComment":    ruby_types.RubyMessageTypeComment,
-		"rubyFieldDocComment":       ruby_types.RubyFieldDocComment,
+		"rubyGetterFieldDocComment": ruby_types.RubyGetterFieldDocComment,
+		"rubySetterFieldDocComment": ruby_types.RubySetterFieldDocComment,
+		"rubyClearFieldDocComment":  ruby_types.RubyClearFieldDocComment,
 		"rubyGetterFieldType":       ruby_types.RubyGetterFieldType,
 		"rubySetterFieldType":       ruby_types.RubySetterFieldType,
 		"rubyInitializerFieldType":  ruby_types.RubyInitializerFieldType,
@@ -177,18 +179,18 @@ class {{ rubyMessageType . }}{{ if useAbstractMessage }} < ::Google::Protobuf::A
 {{ else }}
   sig {void}
   def initialize; end
-{{ end }}{{ range .Fields }}{{ if rubyFieldDocComment . }}
-  # {{ rubyFieldDocComment . }}{{ end }}
+{{ end }}{{ range .Fields }}{{ if rubyGetterFieldDocComment . }}
+  # {{ rubyGetterFieldDocComment . }}{{ end }}
   sig { returns({{ rubyGetterFieldType . useGenericProtoContainers }}) }
   def {{ .Name }}
   end
-{{ if rubyFieldDocComment . }}
-  # {{ rubyFieldDocComment . }}{{ end }}
+{{ if rubySetterFieldDocComment . }}
+  # {{ rubySetterFieldDocComment . }}{{ end }}
   sig { params(value: {{ rubySetterFieldType . useGenericProtoContainers }}).void }
   def {{ .Name }}=(value)
   end
-{{ if rubyFieldDocComment . }}
-  # {{ rubyFieldDocComment . }}{{ end }}
+{{ if rubyClearFieldDocComment . }}
+  # {{ rubyClearFieldDocComment . }}{{ end }}
   sig { void }
   def clear_{{ .Name }}
   end

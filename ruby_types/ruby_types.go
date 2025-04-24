@@ -14,6 +14,7 @@ const (
 	methodTypeGetter methodType = iota
 	methodTypeSetter
 	methodTypeInitializer
+	methodTypeClear
 )
 
 // intersection between pgs.FieldType and pgs.FieldTypeElem
@@ -46,7 +47,7 @@ func escapeRubyComment(comment string) string {
 	return strings.ReplaceAll(comment, "\n", "\n#")
 }
 
-func RubyFieldDocComment(field pgs.Field) string {
+func rubyFieldDocComment(field pgs.Field, mt methodType) string {
 	sourceCodeInfo := field.SourceCodeInfo()
 	if sourceCodeInfo == nil {
 		// Can happen when the Field is a binary representation of the proto source file,
@@ -55,6 +56,18 @@ func RubyFieldDocComment(field pgs.Field) string {
 	}
 
 	return escapeRubyComment(strings.TrimSpace(sourceCodeInfo.LeadingComments()))
+}
+
+func RubyGetterFieldDocComment(field pgs.Field) string {
+	return rubyFieldDocComment(field, methodTypeGetter)
+}
+
+func RubySetterFieldDocComment(field pgs.Field) string {
+	return rubyFieldDocComment(field, methodTypeSetter)
+}
+
+func RubyClearFieldDocComment(field pgs.Field) string {
+	return rubyFieldDocComment(field, methodTypeClear)
 }
 
 func RubyMessageTypeComment(entity EntityWithParent) string {
