@@ -52,6 +52,7 @@ message AllTypes {
     STARTED = 1;
     RUNNING = 1;
   }
+  // This enum tests the allow_alias proto option.
   EnumAllowingAlias alias_enum_value = 17;
 
   IntegerMessage nested_value = 18;
