@@ -278,10 +278,12 @@ class Testdata::Subdir::AllTypes < ::Google::Protobuf::AbstractMessage
   def clear_bytes_value
   end
 
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { returns(T.any(Symbol, Integer)) }
   def enum_value
   end
 
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { params(value: T.any(Symbol, String, Integer)).void }
   def enum_value=(value)
   end
@@ -290,14 +292,19 @@ class Testdata::Subdir::AllTypes < ::Google::Protobuf::AbstractMessage
   def clear_enum_value
   end
 
+  # This enum tests the allow_alias proto option.
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { returns(T.any(Symbol, Integer)) }
   def alias_enum_value
   end
 
+  # This enum tests the allow_alias proto option.
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { params(value: T.any(Symbol, String, Integer)).void }
   def alias_enum_value=(value)
   end
 
+  # This enum tests the allow_alias proto option.
   sig { void }
   def clear_alias_enum_value
   end
@@ -338,10 +345,12 @@ class Testdata::Subdir::AllTypes < ::Google::Protobuf::AbstractMessage
   def clear_repeated_int32_value
   end
 
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { returns(::Google::Protobuf::RepeatedField[T.any(Symbol, Integer)]) }
   def repeated_enum
   end
 
+  # `Symbol` implies known enum value, `Integer` implies unknown
   sig { params(value: ::Google::Protobuf::RepeatedField[T.any(Symbol, String, Integer)]).void }
   def repeated_enum=(value)
   end

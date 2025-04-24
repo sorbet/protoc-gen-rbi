@@ -55,7 +55,20 @@ func rubyFieldDocComment(field pgs.Field, mt methodType) string {
 		return ""
 	}
 
-	return escapeRubyComment(strings.TrimSpace(sourceCodeInfo.LeadingComments()))
+	docComment := escapeRubyComment(strings.TrimSpace(sourceCodeInfo.LeadingComments()))
+
+	ft := field.Type()
+	pt := ft.ProtoType()
+	if pt != pgs.EnumT || mt == methodTypeClear {
+		return docComment
+	}
+
+	enumContext := "`Symbol` implies known enum value, `Integer` implies unknown"
+	if len(docComment) == 0 {
+		return enumContext
+	}
+
+	return fmt.Sprintf("%s\n  # %s", docComment, enumContext)
 }
 
 func RubyGetterFieldDocComment(field pgs.Field) string {
